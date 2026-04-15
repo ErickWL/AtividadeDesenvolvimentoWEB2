@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
+import CardsFilme from "../componentes/CardsFilme";
 function Home(){
   const [filme, setFilme] = useState([]);
   const [busca, setBusca] = useState("");
   useEffect(() => {
-    fetch("https://api.tvmaze.com/shows")
+    fetch(`https://api.tvmaze.com/search/shows?q=${busca}`)
       .then(res => res.json())
       .then(dados => setFilme(dados));
-  }, []);
+  }, [busca]);
   const filtrados = filme.filter(filme=>
-    filme.name.toLowerCase().includes(busca.toLowerCase())
+    filme.show.name.toLowerCase().includes(busca.toLowerCase())
   );
   return(
     <div>
@@ -19,8 +20,11 @@ function Home(){
       onChange={(e)=>setBusca(e.target.value)}
       />
       <ul>
-        {filtrados.map(user => (
-          <li key={user.id}>{user.name}</li>
+        {filtrados.map(item => (
+          <CardsFilme 
+            key={item.show.id} 
+            show={item.show}
+            />
         ))}
       </ul>
     </div>
